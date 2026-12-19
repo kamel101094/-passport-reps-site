@@ -1,1 +1,47 @@
-{% extends 'base.html' %}{% block content %}<section class="panel"><h2>البحث عن جواز</h2><form method="get"><input name="q" value="{{q}}" placeholder="اكتب رقم الجواز أو اسم صاحبه"><button>بحث</button></form>{% if q %}<h3>نتائج البحث ({{ rows|length }})</h3>{% if rows %}<div class="tablewrap"><table><tr><th>اسم صاحب الجواز</th><th>رقم الجواز</th><th>المندوب الفرعي</th><th>المندوب الرئيسي</th><th>تاريخ التسجيل</th></tr>{% for r in rows %}<tr><td>{{r.owner}}</td><td>{{r.passport}}</td><td>{{r.sub_agent}}</td><td>{{r.main_agent}}</td><td>{{r.registration_date or 'غير مسجل'}}</td></tr>{% endfor %}</table></div>{% else %}<p>لا توجد نتائج.</p>{% endif %}{% endif %}</section>{% endblock %}
+
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="panel">
+    <h2>البحث في الجوازات والرحلات</h2>
+
+    <form method="get">
+        <input
+            name="q"
+            value="{{ q }}"
+            placeholder="رقم الجواز أو اسم المسافر أو المندوب"
+        >
+        <button type="submit">بحث</button>
+    </form>
+
+    {% if q %}
+        <h3>نتائج البحث ({{ rows|length }})</h3>
+
+        {% if rows %}
+        <div class="tablewrap">
+            <table>
+                <tr>
+                    <th>اسم صاحب الجواز</th>
+                    <th>رقم الجواز</th>
+                    <th>المندوب الفرعي</th>
+                    <th>المندوب الرئيسي</th>
+                    <th>تاريخ التسجيل</th>
+                </tr>
+
+                {% for r in rows %}
+                <tr>
+                    <td>{{ r.owner }}</td>
+                    <td>{{ r.passport }}</td>
+                    <td>{{ r.sub_agent }}</td>
+                    <td>{{ r.main_agent }}</td>
+                    <td>{{ r.registration_date or 'غير مسجل' }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+        {% else %}
+            <p>لا توجد نتائج.</p>
+        {% endif %}
+    {% endif %}
+</section>
+{% endblock %}
