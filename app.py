@@ -60,13 +60,16 @@ def index():
     q = request.args.get("q", "").strip()
     rows = []
     if q:
+        search = f"%{q}%"
         with db() as c:
             rows = c.execute("""SELECT * FROM trips
-                WHERE passport LIKE ? OR owner LIKE ?
+                WHERE passport LIKE ?
+                OR owner LIKE ?
+                OR sub_agent LIKE ?
+                OR main_agent LIKE ?
                 ORDER BY registration_date DESC, id DESC LIMIT 300""",
-                (f"%{q}%", f"%{q}%")).fetchall()
+                (search, search, search, search)).fetchall()
     return render_template("index.html", q=q, rows=rows)
-
 def norm(v):
     return "" if v is None else str(v).strip()
 
